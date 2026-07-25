@@ -24,7 +24,7 @@ There are several ways to do this, each with caveats:
    up-front configuration.
 
 
-## The WIPTool Solution
+## The Solution
 
 WIPTool is intended for quick edits of dependent npm packages.  Here's
 how it works...
