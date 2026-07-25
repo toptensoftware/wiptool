@@ -10,21 +10,22 @@ context of your current project.
 
 There are several ways to do this, each with caveats:
 
-1. Edit the project in `node_modules` directly and then manually apply
-   the changes back to the repository.  Caveat - most npm operations will overwrite your changes.
-2. Git clone the repository directly into `node_modules` and then commit
-   when edits are finished.  Caveat - most npm operations will overwrite 
+* Edit the project in `node_modules` directly and then manually apply
+   the changes back to the repository.  Caveat - npm operations can
+   overwrite your changes and you need to manually apply changes. Don't do this. 
+* Git clone the repository directly into `node_modules` and then commit
+   when edits are finished.  Caveat - npm operations can overwrite 
    your changes.
-3. Use `npm link` to reference your external project.  Caveat - since the
-   external reference has it's own `node_modules` you run the risk of
-   dependency resolution conflicts and issues as well as the real possibility
+* Use `npm link` to reference your external project.  Caveat - since the
+   linked module has its own `node_modules` you run the risk of
+   dependency resolution conflicts as well as the real possibility
    of multiple copies of dependent libraries being loaded (which can
    definitely break some packages).
-4. Use [YALC](https://github.com/wclr/yalc).  Works well but requires some
+* Use [YALC](https://github.com/wclr/yalc).  Caveat - requires some
    up-front configuration.
 
 
-## The WIPTool Solution
+## The Solution
 
 WIPTool is intended for quick edits of dependent npm packages.  Here's
 how it works...
@@ -39,21 +40,20 @@ This will:
 
 1. Read the project's package.json to find the git repo
 2. Clone the repo into `./@wip/<module>`
-3. Replace `./node_modules/<module>` with a symlink into the clone
-4. Link `./@wip/node_modules` to `./node_modules`
-   
+3. Replace `./node_modules/<module>` with a symlink to the clone
+
 This means:
 
 * You can now edit the project in the `./@wip/<module>` directory
 * It's a real git clone so you can commit/push/branch etc...
-* Any edits will be immediately available the main project since the
+* Any edits will be immediately available to the main project since the
   project's `node_modules/<module>` points to the clone
 * Dependency resolution works as before since walking up from the cloned
-  module location finds the link from `@wip/node_modules` to the real 
-  `node_modules`.
-* You're changes will never be accidentally overwritten by npm since they're
+  module location (`./@wip/<module>`) finds the project's real
+  `node_modules` two levels up.
+* Your changes will never be accidentally overwritten by npm since they're
   no longer in the `node_modules` folder.
-* You're project is easily located in the `@wip` folder, and not hidden
+* Your project is easily located in the `@wip` folder, and not hidden
   amongst possibly hundreds of other packages.
 * Find-in-files and Ctrl+P in VS Code will match files in the WIP module
   since it's no longer in `node_modules` which is typically ignored due
@@ -104,20 +104,22 @@ in VS Code, you might like to add the following to `.vscode/settings.json`:
 
 ## Installation
 
+Option 1 - don't bother. 
+
 You can run WIP tool directly without installation using `npx`
 
 ```bash
 npx toptensoftware/wiptool ...
 ```
 
-Or your can install it globally:
+Option 2 - install it globally:
 
 ```bash
 npm install -g toptensoftware/wiptool
 wiptool  ...
 ```
 
-Or install as a dev dependency:
+Option 3 - install as a dev dependency:
 
 ```bash
 npm install --save-dev toptensoftware/wiptool
@@ -126,25 +128,25 @@ npx wiptool ...
 
 ## Usage
 
-Set up for editing for an installed module
+To clone an installed module for wip work:
 
 ```bash
 wiptool <module-name>            
 ```
 
-Remove a WIP clone/link and reinstall
+To remove a WIP clone and reinstall:
 
 ```bash
 wiptool <module-name> --undo     
 ```
 
-Relink every clone currently under ./@wip  (for recovery after npm install has meddled with links)
+To relink every clone currently under ./@wip  (for recovery after npm install has meddled with links):
 
 ```bash
 wiptool --relink                 
 ```
 
-Relink just one package from its existing clone:
+To relink just one package from its existing clone:
 
 ```bash
 wiptool <module-name> --relink   
