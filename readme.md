@@ -10,17 +10,18 @@ context of your current project.
 
 There are several ways to do this, each with caveats:
 
-1. Edit the project in `node_modules` directly and then manually apply
-   the changes back to the repository.  Caveat - most npm operations will overwrite your changes.
-2. Git clone the repository directly into `node_modules` and then commit
-   when edits are finished.  Caveat - most npm operations will overwrite 
+* Edit the project in `node_modules` directly and then manually apply
+   the changes back to the repository.  Caveat - npm operations can
+   overwrite your changes and you need to manually apply changes. Don't do this. 
+* Git clone the repository directly into `node_modules` and then commit
+   when edits are finished.  Caveat - npm operations can overwrite 
    your changes.
-3. Use `npm link` to reference your external project.  Caveat - since the
+* Use `npm link` to reference your external project.  Caveat - since the
    linked module has its own `node_modules` you run the risk of
    dependency resolution conflicts as well as the real possibility
    of multiple copies of dependent libraries being loaded (which can
    definitely break some packages).
-4. Use [YALC](https://github.com/wclr/yalc).  Caveat - requires some
+* Use [YALC](https://github.com/wclr/yalc).  Caveat - requires some
    up-front configuration.
 
 
