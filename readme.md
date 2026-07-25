@@ -51,9 +51,9 @@ This means:
 * Dependency resolution works as before since walking up from the cloned
   module location (`./@wip/<module>`) finds the project's real
   `node_modules` two levels up.
-* You're changes will never be accidentally overwritten by npm since they're
+* Your changes will never be accidentally overwritten by npm since they're
   no longer in the `node_modules` folder.
-* You're project is easily located in the `@wip` folder, and not hidden
+* Your project is easily located in the `@wip` folder, and not hidden
   amongst possibly hundreds of other packages.
 * Find-in-files and Ctrl+P in VS Code will match files in the WIP module
   since it's no longer in `node_modules` which is typically ignored due
