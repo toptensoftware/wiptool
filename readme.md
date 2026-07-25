@@ -8,7 +8,7 @@ You're working on a node project and realize one of your dependencies
 needs a fix or enhancement and you want to develop/test it in the 
 context of your current project.
 
-There are several ways to do this, each with non-trivial issues:
+There are several ways to do this, each with caveats:
 
 1. Edit the project in `node_modules` directly and then manually apply
    the changes back to the repository.  Caveat - most npm operations will overwrite your changes.
@@ -22,16 +22,16 @@ There are several ways to do this, each with non-trivial issues:
    definitely break some packages).
 4. Use [YALC](https://github.com/wclr/yalc).  Works well but requires some
    up-front configuration.
-5. Use WIPTool
 
-## The Solution
+
+## The WIPTool Solution
 
 WIPTool is intended for quick edits of dependent npm packages.  Here's
 how it works...
 
 Run WIPTool, passing the name of an already installed module to work on.
 
-```
+```bash
 npx @toptensoftware/wiptool <module>
 ```
 
