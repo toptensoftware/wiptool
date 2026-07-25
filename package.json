@@ -1,0 +1,20 @@
+{
+  "name": "@toptensoftware/wiptool",
+  "description": "A simple tool for quick work-in-progress edits of installed npm modules",
+  "version": "1.0.0",
+  "author": "Topten Software",
+  "license": "MIT",
+  "contributors": [
+    {
+      "name": "Brad Robinson",
+      "email": "contact@toptensoftware.com"
+    }
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/toptensoftware/wiptool"
+  },
+  "bin": {
+    "wiptool": "./wiptool.js"
+  }
+}
