@@ -39,9 +39,9 @@ npx @toptensoftware/wiptool <module>
 This will:
 
 1. Read the project's package.json to find the git repo
-2. Clones the repo into `./@wip/<module>`
-3. Replaces `./node_modules/<module>` with a symlink to the clone
-4. Links `./@wip/node_modules` to `./node_modules`
+2. Clone the repo into `./@wip/<module>`
+3. Replace `./node_modules/<module>` with a symlink to the clone
+4. Link `./@wip/node_modules` to `./node_modules`
    
 This means:
 
