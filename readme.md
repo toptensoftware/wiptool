@@ -21,13 +21,13 @@ There are several ways to do this, each with non-trivial issues:
    of multiple copies of dependent libraries being loaded (which can
    definitely break some packages).
 4. Use [YALC](https://github.com/wclr/yalc).  Works well but requires some
-   up front investment in configuring packages etc...
+   up-front configuration.
 5. Use WIPTool
 
 ## The Solution
 
 WIPTool is intended for quick edits of dependent npm packages.  Here's
-how it works.
+how it works...
 
 Run WIPTool, passing the name of an already installed module to work on.
 
@@ -53,10 +53,17 @@ This means:
   `node_modules`.
 * You're changes will never be accidentally overwritten by npm since they're
   no longer in the `node_modules` folder.
+* You're project is easily located in the `@wip` folder, and not hidden
+  amongst possibly hundreds of other packages.
+* Find-in-files and Ctrl+P in VS Code will match files in the WIP module
+  since it's no longer in `node_modules` which is typically ignored due
+  to `.gitignore`.
+* The only catch: don't accidentally commit the `@wip` folder (see below
+  for tweaks to prevent this).
 
 Once you've finished your edits and have committed all your changes you
-can clean up using the command line args below, or you can just nuke 
-everything:
+can clean up using the command line args described below, or you can just 
+nuke the @wip folder:
 
 ```bash
 rm -rf @wip
@@ -67,8 +74,8 @@ npm update <module>
 
 ## Regular Usage
 
-For one off usage, the above works just fine - just be sure not
-to commit @wip to your main project.
+For one-off usage, the above works just fine - just be sure not
+to commit `@wip` to your main project.
 
 If you're using this tool regularly and want to keep @wip packages
 live while committing to the main project, you should add `@wip`
