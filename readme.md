@@ -39,7 +39,7 @@ This will:
 
 1. Read the project's package.json to find the git repo
 2. Clones the repo into `./@wip/<module>`
-3. Replaces `./node_modules/<module>` with a symlink into the clone
+3. Replaces `./node_modules/<module>` with a symlink to the clone
 4. Links `./@wip/node_modules` to `./node_modules`
    
 This means:
@@ -104,20 +104,22 @@ in VS Code, you might like to add the following to `.vscode/settings.json`:
 
 ## Installation
 
+Option 1 - don't install. 
+
 You can run WIP tool directly without installation using `npx`
 
 ```bash
 npx toptensoftware/wiptool ...
 ```
 
-Or your can install it globally:
+Option 2 - install it globally:
 
 ```bash
 npm install -g toptensoftware/wiptool
 wiptool  ...
 ```
 
-Or install as a dev dependency:
+Option 3 - install as a dev dependency:
 
 ```bash
 npm install --save-dev toptensoftware/wiptool
@@ -126,13 +128,13 @@ npx wiptool ...
 
 ## Usage
 
-Set up for editing for an installed module
+Clone an installed module for wip work:
 
 ```bash
 wiptool <module-name>            
 ```
 
-Remove a WIP clone/link and reinstall
+Remove a WIP clone and reinstall
 
 ```bash
 wiptool <module-name> --undo     
