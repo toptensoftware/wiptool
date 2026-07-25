@@ -104,7 +104,7 @@ in VS Code, you might like to add the following to `.vscode/settings.json`:
 
 ## Installation
 
-Option 1 - don't install. 
+Option 1 - don't bother. 
 
 You can run WIP tool directly without installation using `npx`
 
@@ -128,25 +128,25 @@ npx wiptool ...
 
 ## Usage
 
-Clone an installed module for wip work:
+To clone an installed module for wip work:
 
 ```bash
 wiptool <module-name>            
 ```
 
-Remove a WIP clone and reinstall
+To remove a WIP clone and reinstall:
 
 ```bash
 wiptool <module-name> --undo     
 ```
 
-Relink every clone currently under ./@wip  (for recovery after npm install has meddled with links)
+To relink every clone currently under ./@wip  (for recovery after npm install has meddled with links):
 
 ```bash
 wiptool --relink                 
 ```
 
-Relink just one package from its existing clone:
+To relink just one package from its existing clone:
 
 ```bash
 wiptool <module-name> --relink   
