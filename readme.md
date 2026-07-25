@@ -46,7 +46,7 @@ This means:
 
 * You can now edit the project in the `./@wip/<module>` directory
 * It's a real git clone so you can commit/push/branch etc...
-* Any edits will be immediately available the main project since the
+* Any edits will be immediately available to the main project since the
   project's `node_modules/<module>` points to the clone
 * Dependency resolution works as before since walking up from the cloned
   module location finds the link from `@wip/node_modules` to the real 
