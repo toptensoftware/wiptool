@@ -41,8 +41,7 @@ This will:
 1. Read the project's package.json to find the git repo
 2. Clone the repo into `./@wip/<module>`
 3. Replace `./node_modules/<module>` with a symlink to the clone
-4. Link `./@wip/node_modules` to `./node_modules`
-   
+
 This means:
 
 * You can now edit the project in the `./@wip/<module>` directory
@@ -50,8 +49,8 @@ This means:
 * Any edits will be immediately available to the main project since the
   project's `node_modules/<module>` points to the clone
 * Dependency resolution works as before since walking up from the cloned
-  module location finds the link from `@wip/node_modules` to the real 
-  `node_modules`.
+  module location (`./@wip/<module>`) finds the project's real
+  `node_modules` two levels up.
 * You're changes will never be accidentally overwritten by npm since they're
   no longer in the `node_modules` folder.
 * You're project is easily located in the `@wip` folder, and not hidden

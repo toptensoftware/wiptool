@@ -282,7 +282,6 @@ function relinkOne(name) {
     die(`no clone found at ${wipPath} - nothing to relink. Run 'wiptool ${name}' to set it up.`);
   }
 
-  ensureWipNodeModulesLink();
   const linkTarget = resolveLinkTarget(name, wipPath);
 
   clearModulePath(modulePath);
@@ -339,17 +338,6 @@ function pruneEmptyWipDirs(name) {
     } else {
       break;
     }
-  }
-}
-
-function ensureWipNodeModulesLink() {
-  const wipNodeModules = path.join("@wip", "node_modules");
-  if (!fs.existsSync("@wip")) {
-    fs.mkdirSync("@wip", { recursive: true });
-  }
-  if (!fs.existsSync(wipNodeModules)) {
-    symlinkDir("node_modules", wipNodeModules);
-    log("linked @wip/node_modules -> node_modules");
   }
 }
 
