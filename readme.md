@@ -16,11 +16,11 @@ There are several ways to do this, each with caveats:
    when edits are finished.  Caveat - most npm operations will overwrite 
    your changes.
 3. Use `npm link` to reference your external project.  Caveat - since the
-   external reference has it's own `node_modules` you run the risk of
-   dependency resolution conflicts and issues as well as the real possibility
+   linked module has its own `node_modules` you run the risk of
+   dependency resolution conflicts as well as the real possibility
    of multiple copies of dependent libraries being loaded (which can
    definitely break some packages).
-4. Use [YALC](https://github.com/wclr/yalc).  Works well but requires some
+4. Use [YALC](https://github.com/wclr/yalc).  Caveat - requires some
    up-front configuration.
 
 
