@@ -16,5 +16,17 @@
   },
   "bin": {
     "wiptool": "./wiptool.js"
+  },
+  "dependencies": {
+    "@types/node": "^26.1.1"
+  },
+  "scripts": {
+    "check": "npm run check:lint && npm run check:types",
+    "check:lint": "oxlint",
+    "check:types": "tsc --noEmit -p jsconfig.json"
+  },
+  "devDependencies": {
+    "oxlint": "^1.75.0",
+    "typescript": "^7.0.2"
   }
 }
